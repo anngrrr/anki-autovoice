@@ -14,17 +14,18 @@ from gtts import gTTS
 ANKI_URL = "http://127.0.0.1:8765"
 
 # Настрой под себя
-DECK_NAME = '[manga] I Decided to Fake a Marriage'     # имя колоды
-SOURCE_FIELD = 'Японский'              # поле, из которого брать текст для озвучки
-AUDIO_FIELD = 'Гугл'              # поле, куда писать [sound:...]
+DECK_NAME = '[нихонго] Таблица модальностей'     # имя колоды
+SOURCE_FIELD = 'Японская форма'              # поле, из которого брать текст для озвучки
+AUDIO_FIELD = 'Форма голос'              # поле, куда писать [sound:...]
 LANG = 'ja'                        # язык TTS, напр. 'ja', 'en', 'ru'
 CREATE_FIELD_IF_MISSING = True     # пытаться добавить новое поле в тип заметки
 SLEEP_SEC = 0.5                    # пауза между запросами, чтобы не спамить TTS
+TTS_SLOW = False                # True → озвучка медленно, False → обычная
 
 # Если хочешь официальное облачное TTS, замени функцию tts_bytes() на провайдера GCP/Azure/Polly.
 def tts_bytes(text: str, lang: str) -> bytes:
     buf = io.BytesIO()
-    gTTS(text=text, lang=lang).write_to_fp(buf)
+    gTTS(text=text, lang=lang, slow=TTS_SLOW).write_to_fp(buf)
     return buf.getvalue()
 
 def ac(action: str, **params) -> Any:
@@ -43,7 +44,7 @@ def sanitize_filename(s: str) -> str:
     s = re.sub(r'[\\/*?:"<>|]', '_', s)
     if not s:
         s = "audio"
-    return s[:64]
+    return s[:16]
 
 def ensure_audio_field(model_name: str) -> None:
     """Проверяем, что у типа заметки есть AUDIO_FIELD, пытаемся добавить при необходимости."""
