@@ -18,9 +18,9 @@ DECK_NAME = '[нихонго] Таблица модальностей'     # и�
 SOURCE_FIELD = 'Японская форма'              # поле, из которого брать текст для озвучки
 AUDIO_FIELD = 'Форма голос'              # поле, куда писать [sound:...]
 LANG = 'ja'                        # язык TTS, напр. 'ja', 'en', 'ru'
-CREATE_FIELD_IF_MISSING = True     # пытаться добавить новое поле в тип заметки
+TTS_SLOW = False                   # True → озвучка медленно, False → обычная
 SLEEP_SEC = 0.5                    # пауза между запросами, чтобы не спамить TTS
-TTS_SLOW = False                # True → озвучка медленно, False → обычная
+CREATE_FIELD_IF_MISSING = True     # пытаться добавить новое поле в тип заметки
 
 # Если хочешь официальное облачное TTS, замени функцию tts_bytes() на провайдера GCP/Azure/Polly.
 def tts_bytes(text: str, lang: str) -> bytes:

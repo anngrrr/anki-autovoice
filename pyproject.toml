@@ -1,10 +1,14 @@
 [project]
 name = "anki-autovoice"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Automatically generate audio for Anki cards using Google Text-to-Speech (gTTS) and AnkiConnect"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "gtts>=2.5.4",
     "requests>=2.32.5",
 ]
+
+[project.urls]
+Homepage = "https://github.com/anngrrr/anki-autovoice"
+Issues = "https://github.com/anngrrr/anki-autovoice/issues"
