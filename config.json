@@ -1,0 +1,23 @@
+{
+  "anki_path": "E:\\Anki\\anki.exe",
+  "decks": [
+    {
+      "name": "Test",
+      "sources": [
+        {
+          "source_field": "Word",
+          "audio_field": "Sound",
+          "create_field_if_missing": true
+        },
+        {
+          "source_field": "Sentence",
+          "audio_field": "Sentence_sound",
+          "create_field_if_missing": false
+        }
+      ],
+      "lang": "ja",
+      "tts_slow": false,
+      "sleep_sec": 0.5
+    }
+  ]
+}
